@@ -2,6 +2,7 @@
 # Offline scenario tests with a fake `colab` (tests/fake_colab.py). Minutes are shortened to seconds.
 set -u
 H=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d); PASS=0; FAIL=0
+chmod +x "$H/tests/fake_colab.py"   # web uploads and some checkouts drop the executable bit
 export COLAB_WAIT_COLAB_BIN="$H/tests/fake_colab.py" COLAB_WAIT_TEST_SECONDS=1 STEP_SECONDS=1 PYTHONPATH="$H"
 CW(){ python3 -m colab_wait.cli "$@"; }
 check(){ if [ "$1" = "$2" ]; then echo "PASS $3"; PASS=$((PASS+1)); else echo "FAIL $3 (got $1, want $2)"; FAIL=$((FAIL+1)); fi; }
