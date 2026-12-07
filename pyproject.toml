@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colab-gpu-waiter"
+version = "0.1.0"
+description = "Wait for a Google Colab GPU from your terminal with the official Colab CLI, then run a job on it unattended."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Wendong Yao" }]
+dependencies = []   # needs the official CLI on PATH: uv tool install google-colab-cli
+keywords = ["colab", "gpu", "colab-cli", "scheduler", "agent-skill"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
+
+[project.scripts]
+colab-wait = "colab_wait.cli:main"
+
+[tool.setuptools]
+packages = ["colab_wait"]
